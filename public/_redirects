@@ -1,5 +1,18 @@
 # www → non-www (301 permanent)
 https://www.mtmstudios.de/* https://mtmstudios.de/:splat 301!
 
-# SPA fallback — alle Routen auf index.html
-/*    /index.html   200
+# Umzug zu pareto systems (Dezember 2026)
+# Kundenportal, Chat-Widget und Rechtstexte bleiben hier und laufen weiter als SPA.
+/portal              /index.html   200
+/portal/*            /index.html   200
+/chat/*              /index.html   200
+/impressum           /index.html   200
+/datenschutz         /index.html   200
+/agb                 /index.html   200
+/barrierefreiheit    /index.html   200
+
+# Alle anderen Seiten dauerhaft auf pareto-systems.de. Der Pareto-Server leitet jeden
+# alten Pfad auf die passende neue Seite. Vorhandene Dateien (Assets, Bilder) werden
+# weiter ausgeliefert, weil die Regel nicht erzwungen ist; nur die Startseite braucht "!".
+/                    https://pareto-systems.de/         301!
+/*                   https://pareto-systems.de/:splat   301

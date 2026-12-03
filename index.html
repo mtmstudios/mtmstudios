@@ -2,6 +2,18 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Umzug zu pareto systems: Die Marketing-Seiten von mtmstudios.de leben jetzt auf
+      // pareto-systems.de. Dort leitet der Server jeden alten Pfad per 301 auf die passende
+      // neue Seite (src/lib/legacy-redirects.ts im Pareto-Projekt). Kundenportal,
+      // Chat-Widget und Rechtstexte bleiben auf mtmstudios.de.
+      (function () {
+        var path = location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+        var stays = /^\/(portal|chat)(\/|$)|^\/(impressum|datenschutz|agb|barrierefreiheit)$/;
+        if (stays.test(path)) return;
+        location.replace("https://pareto-systems.de" + path);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
